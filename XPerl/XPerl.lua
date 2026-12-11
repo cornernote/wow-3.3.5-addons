@@ -106,7 +106,10 @@ XPerlColourTable = setmetatable({},{
 		else
 			c = "|c00808080"
 		end
-		self[class] = c
+		-- UnitClass can return nil for a listed member; nil can't be a table key
+		if (class) then
+			self[class] = c
+		end
 		return c
 	end
 })
