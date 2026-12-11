@@ -317,10 +317,12 @@ local function GetNamesWithoutBuff(spellName, with, filter)
 					end
 					tinsert(withList[group], {class = unitClass, ["name"] = unitName})
 				elseif (conf.buffHelper.sort == "class") then
-					if (not withList[unitClass]) then
-						withList[unitClass] = XPerl_GetReusableTable()
+					if (unitClass) then
+						if (not withList[unitClass]) then
+							withList[unitClass] = XPerl_GetReusableTable()
+						end
+						tinsert(withList[unitClass], unitName)
 					end
-					tinsert(withList[unitClass], unitName)
 				else
 					local n = XPerl_GetReusableTable()
 					tinsert(withList, n)
